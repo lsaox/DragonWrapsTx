@@ -178,3 +178,192 @@ body {
     transform: translateX(0);
     opacity: 1;
   }
+
+  /* ===================================
+   DRAGON WRAPS — MAIN BACKGROUND
+=================================== */
+
+.tesla-promo {
+  background: #050505;
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+}
+
+/* FULL SECTION BACKGROUND IMAGE */
+
+.tesla-promo::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("assets/suace.png")
+              center center / cover no-repeat;
+  z-index: -2;
+}
+
+/* DARK OVERLAY FOR TEXT READABILITY */
+
+.tesla-promo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(
+    ellipse at center,
+    rgba(5, 5, 5, .78) 0%,
+    rgba(5, 5, 5, .48) 65%,
+    rgba(5, 5, 5, .25) 100%
+  );
+  z-index: -1;
+}
+
+/* BLEND THE TESLA PHOTO INTO THE BACKGROUND */
+
+.tesla-promo-visual {
+  isolation: isolate;
+}
+
+.tesla-promo-visual::before {
+  background-size: contain;
+  background-position: center;
+  mask-image: radial-gradient(
+    ellipse at center,
+    #000 40%,
+    transparent 85%
+  );
+  -webkit-mask-image: radial-gradient(
+    ellipse at center,
+    #000 40%,
+    transparent 85%
+  );
+}
+
+.tesla-promo-visual::after {
+  background: linear-gradient(
+    to bottom,
+    transparent 50%,
+    rgba(0, 0, 0, .55) 100%
+  );
+}
+
+/* MOBILE BACKGROUND */
+
+@media (max-width: 767px) {
+
+  .tesla-promo::before {
+    background-position: center;
+  }
+
+  .tesla-promo::after {
+    background: rgba(5, 5, 5, .65);
+  }
+
+  .tesla-promo-visual::before {
+    background-size: cover;
+  }
+}
+
+/* ===================================
+   TESLA PROMO — BUTTON & SPACING FIX
+=================================== */
+
+.tesla-promo-visual {
+  height: clamp(320px, 32vw, 480px);
+  padding-bottom: 35px;
+  margin-top: 20px;
+}
+
+/* LARGER BOOKING BUTTON */
+
+.tesla-promo-button {
+  width: 100%;
+  max-width: 420px;
+  min-height: 65px;
+  box-sizing: border-box;
+  padding: 20px 35px;
+
+  font-family: 'Orbitron', sans-serif;
+  font-size: 16px;
+  font-weight: 700;
+  letter-spacing: .12em;
+
+  background: rgba(0, 0, 0, .85);
+  border: 2px solid #ff071c;
+  color: #fff;
+  text-decoration: none;
+
+  transition: background .25s ease,
+              transform .25s ease;
+}
+
+.tesla-promo-button:hover {
+  background: #d60015;
+  color: #fff;
+  transform: translateY(-3px);
+}
+
+/* FINANCING TEXT */
+
+.tesla-promo-financing {
+  margin-top: 20px;
+  font-size: 13px;
+  font-weight: 600;
+  letter-spacing: .2em;
+  color: #e6bc70;
+}
+
+/* PRICING DISCLAIMER */
+
+.tesla-promo-terms {
+  font-size: 11px;
+  color: rgba(255,255,255,.65);
+  line-height: 1.8;
+  padding: 0 15px;
+  margin-top: 10px;
+}
+
+/* TABLET & SMALL LAPTOP */
+
+@media (min-width: 768px) and (max-width: 1200px) {
+
+  .tesla-promo-button {
+    max-width: 380px;
+    min-height: 60px;
+    font-size: 14px;
+  }
+
+  .tesla-promo-visual {
+    height: 350px;
+    padding-bottom: 25px;
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 767px) {
+
+  .tesla-promo-visual {
+    height: 300px;
+    padding: 0 20px 20px;
+    margin-top: 15px;
+  }
+
+  .tesla-promo-button {
+    width: 100%;
+    max-width: 340px;
+    min-height: 58px;
+    padding: 18px 15px;
+    font-size: 13px;
+    letter-spacing: .08em;
+  }
+
+  .tesla-promo-financing {
+    font-size: 10px;
+    letter-spacing: .15em;
+    margin-top: 15px;
+  }
+
+  .tesla-promo-terms {
+    font-size: 9px;
+    margin-top: 8px;
+  }
+}
